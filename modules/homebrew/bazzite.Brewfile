@@ -28,7 +28,7 @@ cask "copilot-cli"
 # Open-source code editor
 cask "ublue-os/tap/visual-studio-code-linux", trusted: true
 # Open-source code editor (Insiders build)
-cask "ublue-os/tap/visual-studio-code-linux@insiders"
+cask "ublue-os/tap/visual-studio-code-linux@insiders", trusted: true
 vscode "bierner.docs-view"
 vscode "docker.docker"
 vscode "github.codespaces"
