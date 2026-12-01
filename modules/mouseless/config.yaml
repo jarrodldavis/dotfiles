@@ -331,7 +331,7 @@ keymaps:
     right click: null
     right mouse button: R
     right mouse button (w/o overlay): null
-    show overlay: CommandLeft tap
+    show overlay: CommandLeft double tap
     subgrid nudge down:
     - D
     - K
@@ -387,21 +387,21 @@ style_configs:
   background_colors:
   - - 0.49
     - 0.4
-    - 0
+    - 0.0
     - 0.35
   bg_color_block_size: 1
   bg_color_transforms_level_1:
   - - hsla_add
-    - 0
-    - 0
-    - 0
-    - 0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
   bg_color_transforms_level_2:
   - - hsla_add
-    - 0
-    - 0
-    - 0
-    - 0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
   char_anchor: center
   char_bg_height: 1.1
   char_bg_rgba:
