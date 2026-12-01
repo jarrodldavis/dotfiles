@@ -60,7 +60,7 @@ for volume in "${volumes[@]}"; do
 done
 
 echo '==> Discovering additional backup sources...'
-additional_dirs=(.codex .dotfiles git)
+additional_dirs=(.claude .codex .copilot .dotfiles git)
 for home_dir in /var/home/*; do
     for dir in "${additional_dirs[@]}"; do
         target="$home_dir/$dir"
