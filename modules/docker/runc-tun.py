@@ -5,6 +5,82 @@ import shutil
 import sys
 import tempfile
 
+def mapped_id(mappings, id_):
+    for mapping in mappings:
+        offset = id_ - mapping["containerID"]
+        if 0 <= offset < mapping["size"]:
+            return mapping["hostID"] + offset
+
+    raise ValueError(f"No namespace mapping for ID {id_}")
+
+
+def configure_idmapped_mounts(spec):
+    with open("/etc/docker/workspace-idmap.json") as f:
+        config = json.load(f)
+
+    linux = spec.get("linux", {})
+    uid_mappings = linux.get("uidMappings", [])
+    gid_mappings = linux.get("gidMappings", [])
+
+    if not uid_mappings or not gid_mappings:
+        return
+
+    uid = config["uid"]
+    gid = config["gid"]
+
+    mapped_uid = mapped_id(uid_mappings, uid)
+    mapped_gid = mapped_id(gid_mappings, gid)
+
+    roots = [
+        os.path.realpath(root)
+        for root in config["roots"]
+    ]
+
+    for mount in spec.get("mounts", []):
+        options = mount.get("options", [])
+
+        if not {"bind", "rbind"}.intersection(options):
+            continue
+
+        source = mount.get("source", "")
+
+        if not os.path.isabs(source):
+            continue
+
+        source = os.path.realpath(source)
+
+        if not any(
+            os.path.commonpath([root, source]) == root
+            for root in roots
+        ):
+            continue
+
+        if not os.path.isdir(source):
+            continue
+
+        if (
+            "uidMappings" in mount
+            or "gidMappings" in mount
+            or {"idmap", "ridmap"}.intersection(options)
+        ):
+            raise ValueError(
+                f"Existing ID mapping for {source}"
+            )
+
+        mount["options"] = [*options, "idmap"]
+
+        mount["uidMappings"] = [{
+            "containerID": uid,
+            "hostID": mapped_uid,
+            "size": 1
+        }]
+
+        mount["gidMappings"] = [{
+            "containerID": gid,
+            "hostID": mapped_gid,
+            "size": 1
+        }]
+
 args = sys.argv[1:]
 
 if "create" in args or "run" in args:
@@ -22,6 +98,8 @@ if "create" in args or "run" in args:
 
     with open(path) as f:
         spec = json.load(f)
+
+    configure_idmapped_mounts(spec)
 
     linux = spec.setdefault("linux", {})
     devices = linux.setdefault("devices", [])

@@ -76,6 +76,26 @@ if ! cmp -s "$tmpdir/seccomp.json" "$SECCOMP_PROFILE"; then
     docker_changed=true
 fi
 
+log_substep 'Configuring workspace ID mappings...'
+
+IDMAP_CONFIG="$DOCKER_CONFIG_DIR/workspace-idmap.json"
+
+printf '%s\n' "${ROOTS[@]}" |
+    jq -Rn \
+        --argjson uid "$(id -u)" \
+        --argjson gid "$(id -g)" '
+        {
+            uid: $uid,
+            gid: $gid,
+            roots: [inputs]
+        }
+    ' > "$tmpdir/workspace-idmap.json"
+
+if ! cmp -s "$tmpdir/workspace-idmap.json" "$IDMAP_CONFIG"; then
+    install_config "$tmpdir/workspace-idmap.json" "$IDMAP_CONFIG"
+    docker_changed=true
+fi
+
 log_substep 'Installing runc wrapper...'
 RUNTIME_NAME="runc-tun"
 RUNTIME_PATH="/usr/local/libexec/runc-tun"
@@ -100,6 +120,7 @@ jq \
     .["seccomp-profile"] = $profile
     | .runtimes[$runtime].path = $path
     | .["default-runtime"] = $runtime
+    | .["userns-remap"] = "default"
 ' "$tmpdir/daemon-original.json" > "$tmpdir/daemon.json"
 
 sudo dockerd --validate --config-file "$tmpdir/daemon.json"
