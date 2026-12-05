@@ -337,10 +337,10 @@ install_icon() {
     local icon_dir
 
     # Reuse an existing icon.
-    if find "$icon_root" \
+    if [[ -n "$(find "$icon_root" \
         -path "*/apps/$icon_name.png" \
         -type f \
-        -print -quit 2>/dev/null | grep -q .; then
+        -print -quit 2>/dev/null)" ]]; then
         return 0
     fi
 

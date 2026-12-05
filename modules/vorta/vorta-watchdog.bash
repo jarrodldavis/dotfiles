@@ -17,7 +17,7 @@ log() {
 
 is_running() {
     flatpak ps --columns=application |
-        grep -Fxq "$app_id"
+        grep -Fx "$app_id" >/dev/null
 }
 
 borg_running() {
