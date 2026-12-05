@@ -81,6 +81,23 @@ def configure_idmapped_mounts(spec):
             "size": 1
         }]
 
+def configure_nested_procfs(spec):
+    linux = spec.get("linux", {})
+
+    if not linux.get("uidMappings"):
+        return
+
+    if not linux.get("gidMappings"):
+        return
+
+    for key in ("maskedPaths", "readonlyPaths"):
+        if key in linux:
+            linux[key] = [
+                path
+                for path in linux[key]
+                if not path.startswith("/proc/")
+            ]
+
 args = sys.argv[1:]
 
 if "create" in args or "run" in args:
@@ -100,6 +117,7 @@ if "create" in args or "run" in args:
         spec = json.load(f)
 
     configure_idmapped_mounts(spec)
+    configure_nested_procfs(spec)
 
     linux = spec.setdefault("linux", {})
     devices = linux.setdefault("devices", [])
