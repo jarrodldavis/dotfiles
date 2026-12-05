@@ -34,7 +34,11 @@
   },
   "renderMarkdown": true,
   "sandbox": {
-    "enabled": true
+    "enabled": true,
+    "auth": {
+      "gh": false,
+      "git": false
+    }
   },
   "terminalNotifications": true,
   "terminalProgress": true,
