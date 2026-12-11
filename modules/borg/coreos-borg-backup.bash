@@ -15,8 +15,6 @@ REPO_AUTHORITY_FILE="$CREDENTIALS_DIRECTORY/repo_authority"
 REPO_AUTHORITY="$(<"$REPO_AUTHORITY_FILE")"
 REPO="ssh://$REPO_AUTHORITY/var/mnt/backup/coreos"
 
-VOLUME_ROOT="/var/lib/docker/volumes"
-
 export BORG_EXIT_CODES=modern
 export BORG_REPO="$REPO"
 export BORG_PASSCOMMAND="cat $CREDENTIALS_DIRECTORY/passphrase"
@@ -26,7 +24,8 @@ echo '==> Verifying dependencies and filesystem availability...'
 command -v borg
 command -v docker
 docker info
-test -d "$VOLUME_ROOT"
+volume_root="$(docker info --format '{{.DockerRootDir}}')/volumes"
+test -d "$volume_root"
 
 echo '==> Discovering Docker volumes...'
 volume_list="$(docker volume ls --format '{{.Name}}')"
@@ -43,7 +42,7 @@ paths=()
 for volume in "${volumes[@]}"; do
     driver="$(docker volume inspect -f '{{.Driver}}' "$volume")"
     mount="$(docker volume inspect -f '{{.Mountpoint}}' "$volume")"
-    expected="$VOLUME_ROOT/$volume/_data"
+    expected="$volume_root/$volume/_data"
 
     if [[ "$driver" != "local" || "$mount" != "$expected" ]]; then
         echo "Unexpected volume configuration: $volume" >&2
@@ -72,7 +71,7 @@ for home_dir in /var/home/*; do
 done
 
 echo "==> Backing up ${#paths[@]} paths..."
-cd "$VOLUME_ROOT"
+cd "$volume_root"
 
 borg --show-rc --lock-wait 3600 create --verbose --stats \
     --compression zstd,3 \
