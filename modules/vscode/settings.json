@@ -16,6 +16,7 @@
     "chat.agentHost.experimental.overlapProviderPreparation": true,
     "chat.agentHost.forwardSSHAgent": true,
     "chat.agentHost.multipleChatProviders.enabled": true,
+    "chat.agentHost.openOnWebAndMobile.enabled": true,
     "chat.agentSessions.autoMarkAsDoneMergedSessionsAfterDays": 1,
     "chat.agentSessions.sessionStorageCleanupSuggestion.enabled": true,
     "chat.artifacts.enabled": true,
@@ -182,6 +183,10 @@
     "security.promptForRemoteFileProtocolHandling": false,
     "sessions.chat.experimental.workspaceOptOut": true,
     "sessions.chatTimeline.display": "ruler",
+    "sessions.list.inboxEnabled": true,
+    "sessions.list.inboxTabs.enabled": true,
+    "sessions.list.inboxWorkspacesFilter.enabled": true,
+    "sessions.list.needsYou.enabled": true,
     "svelte.enable-ts-plugin": true,
     "terminal.integrated.cursorBlinking": true,
     "terminal.integrated.defaultProfile.linux": "bash",
@@ -206,5 +211,6 @@
     "workbench.browser.openLocalhostLinks": true,
     "workbench.browser.searchEngine": "none",
     "workbench.browser.showInTitleBar": true,
+    "workbench.iconTheme": "vscode-modern-color-icons",
     "workbench.sideBar.location": "right"
 }
