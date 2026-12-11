@@ -40,8 +40,6 @@ cask "1password"
 cask "1password-cli"
 # Data backup and storage service
 cask "backblaze"
-# Tool to flash OS images to SD cards & USB drives
-cask "balenaetcher"
 # Shows a live display of the Bonjour services published on your network
 cask "bonjeff"
 # OpenAI's official ChatGPT desktop app
@@ -60,6 +58,8 @@ cask "copilot-cli"
 cask "discord"
 # Companion app for scanner hardware
 cask "doxie"
+# Tool to flash OS images to SD cards & USB drives
+cask "etcher"
 # Email client
 cask "fastmail"
 # Web browser
