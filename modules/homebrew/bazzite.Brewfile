@@ -25,6 +25,8 @@ cask "claude-code"
 cask "codex"
 # Brings the power of Copilot coding agent directly to your terminal
 cask "copilot-cli"
+# Desktop app to create, edit and install your ESPHome device configurations
+cask "esphome-device-builder"
 # Open-source code editor
 cask "ublue-os/tap/visual-studio-code-linux", trusted: true
 # Open-source code editor (Insiders build)
