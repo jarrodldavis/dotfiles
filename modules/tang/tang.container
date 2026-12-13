@@ -8,6 +8,13 @@ PublishPort=7500:8080
 Environment=ENABLE_IPv6=1
 Volume=%h/.local/share/tang:/db:Z
 
+HealthCmd=wget -q -T 5 -O /dev/null http://127.0.0.1:8080/adv
+HealthInterval=60s
+HealthTimeout=10s
+HealthRetries=3
+HealthStartPeriod=30s
+HealthOnFailure=kill
+
 [Service]
 Restart=always
 TimeoutStartSec=900
