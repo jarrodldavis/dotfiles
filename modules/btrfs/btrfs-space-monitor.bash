@@ -51,8 +51,7 @@ esac
 echo "$summary: $body"
 # Do not show a normal-state notification on the first run.
 if [[ $previous != unknown || $level != normal ]]; then
-    /usr/bin/notify-send --app-name='Btrfs Space Monitor' --urgency="$urgency" "$summary" "$body" || \
-        echo 'Could not deliver Plasma desktop notification' >&2
+    /usr/bin/notify-send --app-name='Btrfs Space Monitor' --urgency="$urgency" "$summary" "$body"
 fi
 
 mkdir -p "$state_dir"
