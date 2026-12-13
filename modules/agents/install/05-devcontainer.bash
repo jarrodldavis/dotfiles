@@ -1,10 +1,11 @@
-log_substep "Linking dev container state directories for Claude and Codex..."
+log_substep 'Linking Dev Container agent state directories...'
 
 if [[ ! -d /vscode-state ]]; then
-    log_warn "VSCode state directory does not exist"
+    log_warning 'VS Code state directory does not exist'
 else
-    sudo mkdir -pv /vscode-state/{.claude,.codex}
-    sudo chown -v "$(id -u):$(id -g)" /vscode-state/{.claude,.codex}
-    ln -sfnTv /vscode-state/.claude ~/.claude
-    ln -sfnTv /vscode-state/.codex ~/.codex
+    for agent in claude codex; do
+        sudo mkdir -pv "/vscode-state/.$agent"
+        sudo chown -v "$(id -u):$(id -g)" "/vscode-state/.$agent"
+        ln -sfnTv "/vscode-state/.$agent" "$HOME/.$agent"
+    done
 fi
