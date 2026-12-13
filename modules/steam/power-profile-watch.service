@@ -3,7 +3,8 @@ Description=Hold TuneD performance profile while Steam games run
 After=graphical-session.target
 
 [Service]
-Type=simple
+Type=notify
+WatchdogSec=30s
 ExecStart=/usr/bin/python3 -u %h/.local/bin/steam-power-profile-watch
 Restart=on-failure
 RestartSec=5

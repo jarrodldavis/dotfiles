@@ -3,6 +3,7 @@
 import ctypes
 import os
 import re
+import socket
 import signal
 import struct
 import sys
@@ -34,6 +35,29 @@ ADD = re.compile(r'AppID (\d+) adding PID (\d+) as a tracked process')
 EXIT = re.compile(r'AppID (\d+) no longer tracking PID (\d+), exit code')
 REMOVE = re.compile(r'Remove (-?\d+) from running list')
 CLIENT = re.compile(r'Client version: ')
+
+
+def systemd_notify(message):
+    address = os.environ.get('NOTIFY_SOCKET')
+    if not address:
+        return
+    if address.startswith('@'):
+        address = '\0' + address[1:]
+    with socket.socket(socket.AF_UNIX, socket.SOCK_DGRAM) as connection:
+        connection.connect(address)
+        connection.sendall(message.encode('utf-8'))
+
+
+def watchdog_interval_ms():
+    raw = os.environ.get('WATCHDOG_USEC')
+    pid = os.environ.get('WATCHDOG_PID')
+    if not raw or (pid and pid != str(os.getpid())):
+        return None
+    try:
+        usec = int(raw)
+    except ValueError:
+        return None
+    return max(1, usec // 2000) if usec > 0 else None
 
 
 def running(pid):
@@ -428,13 +452,23 @@ def main():
         channel, GLib.IO_IN | GLib.IO_HUP | GLib.IO_ERR | GLib.IO_NVAL,
         on_inotify,
     )
+    watchdog_id = None
     try:
         check_games()
         monitor.refresh_lock()
         monitor.sync()
         print('Watching Steam game process log and KDE lock signals', flush=True)
+        systemd_notify('READY=1')
+        interval_ms = watchdog_interval_ms()
+        if interval_ms is not None:
+            def ping_watchdog():
+                systemd_notify('WATCHDOG=1')
+                return GLib.SOURCE_CONTINUE
+            watchdog_id = GLib.timeout_add(interval_ms, ping_watchdog)
         loop.run()
     finally:
+        if watchdog_id is not None:
+            GLib.source_remove(watchdog_id)
         GLib.source_remove(watch_id)
         session.signal_unsubscribe(lock_subscription)
         session.signal_unsubscribe(owner_subscription)
