@@ -175,24 +175,16 @@ systemd_restart() {
     run_systemctl "$scope" restart "$@"
 }
 
-ensure_source_block() {
+ensure_managed_block() {
   local file="$1"
   local name="$2"
-  local target="$3"
-
-  if [[ "$target" != */* ]]; then
-    if [[ -z "${module_dir:-}" ]]; then
-      log_fatal "Module-relative source without module directory: $target"
-    fi
-    target="modules/${module_dir##*/}/$target"
-  fi
+  local body="$3"
 
   local begin="# >>> dotfiles:${name} >>>"
   local end="# <<< dotfiles:${name} <<<"
 
   local block="${begin}
-export DOTFILES=\"\${DOTFILES:-\$HOME/.dotfiles}\"
-[[ -r \"\$DOTFILES/${target}\" ]] && source \"\$DOTFILES/${target}\"
+${body}
 ${end}"
 
   mkdir -p "$(dirname -- "$file")"
@@ -229,6 +221,27 @@ ${end}"
   fi
 
   mv "$tmp" "$file"
+}
+
+ensure_shell_block() {
+    local name="$2"
+    local from to
+    get_link_paths "$3" "$1"
+
+    local body="[[ -r \"${from}\" ]] && source \"${from}\""
+
+    ensure_managed_block "$to" "$name" "$body"
+}
+
+ensure_ssh_block() {
+    local name="$2"
+    local from to
+    get_link_paths "$3" "$1"
+
+    local body="Host *
+  Include \"${from}\""
+
+    ensure_managed_block "$to" "$name" "$body"
 }
 
 create_distrobox() {

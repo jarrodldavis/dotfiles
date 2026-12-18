@@ -5,7 +5,7 @@ symlink update-agent-sdks.timer ~/.config/systemd/user/update-vscode-agent-sdks.
 systemd_enable user update-vscode-agent-sdks.timer
 
 log_substep 'Injecting Bash shell configuration block...'
-ensure_source_block "$HOME/.bashrc" rc.coreos.vscode rc.coreos.vscode.bash
+ensure_shell_block "$HOME/.bashrc" rc.coreos.vscode rc.coreos.vscode.bash
 
 log_substep 'Fixing Claude Code Auto Mode...'
 settings="$HOME/.claude/settings.json"

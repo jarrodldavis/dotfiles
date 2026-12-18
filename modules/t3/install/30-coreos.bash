@@ -20,4 +20,4 @@ for path in "${lib_paths[@]}"; do
 done
 
 log_substep 'Injecting Bash shell configuration block...'
-ensure_source_block "$HOME/.bashrc" rc.coreos.t3 rc.coreos.t3.bash
+ensure_shell_block "$HOME/.bashrc" rc.coreos.t3 rc.coreos.t3.bash
