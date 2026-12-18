@@ -68,6 +68,8 @@ cask "firefox"
 cask "firefox@developer-edition"
 # Web browser
 cask "google-chrome"
+# Communicate with your handheld devices
+cask "kde-connect"
 # Discover, download, and run local LLMs
 cask "lm-studio"
 # Syncs files between computers and MEGA Cloud drives
