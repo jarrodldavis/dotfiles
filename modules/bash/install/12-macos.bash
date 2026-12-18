@@ -12,3 +12,7 @@ if [[ "$CURRENT_SHELL" != "$BREW_BASH" ]]; then
 else
     log_info "Homebrew Bash is already the default shell."
 fi
+
+log_substep 'Injecting macOS shell configuration blocks...'
+
+ensure_shell_block "$HOME/.bash_profile" profile.macos profile.macos.bash
