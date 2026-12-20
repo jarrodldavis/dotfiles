@@ -286,3 +286,28 @@ create_distrobox() {
     log_substep "Starting Distrobox container..."
     distrobox enter "$name" -- bash -lc 'true'
 }
+
+wait_while() {
+    local message=$1
+    local attempts=$2
+    local interval=$3
+    shift 3
+
+    printf '%s' "$message"
+
+    local attempt=0
+    while "$@" >/dev/null; do
+        if (( attempt++ >= attempts )); then
+            printf ' ❌\n'
+            return 1
+        fi
+
+        sleep "$interval"
+        if (( attempt == 1 )); then
+            printf ' '
+        fi
+        printf '.'
+    done
+
+    printf ' ✅\n'
+}

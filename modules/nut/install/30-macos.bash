@@ -89,9 +89,8 @@ if launchctl print system/local.nut-monitor >/dev/null 2>&1 ; then
     sudo launchctl bootout system /Library/LaunchDaemons/local.nut-monitor.plist
 fi
 
-while pgrep -x upsmon >/dev/null; do
-  sleep 0.1
-done
+wait_while 'Waiting for upsmon to exit' 100 0.1 \
+  pgrep -x upsmon
 
 if launchctl print system/local.nut-server >/dev/null 2>&1 ; then
     sudo launchctl bootout system /Library/LaunchDaemons/local.nut-server.plist
@@ -103,16 +102,20 @@ fi
 
 sudo launchctl bootstrap system /Library/LaunchDaemons/local.nut-driver.plist
 
-until test -S "$STATE_DIR/usbhid-ups-basement_ups"; do
-  sleep 0.1
-done
+wait_while 'Waiting for UPS driver socket' 100 0.1 \
+  test ! -S "$STATE_DIR/usbhid-ups-basement_ups"
 
 sudo launchctl bootstrap system /Library/LaunchDaemons/local.nut-server.plist
 
-until ups_status="$(upsc basement_ups@localhost ups.status 2>/dev/null)" &&
-      [[ "$ups_status" != *WAIT* ]] &&
-      [[ "$ups_status" == *OL* || "$ups_status" == *OB* ]]; do
-  sleep 0.1
-done
+ups_not_ready() {
+  local ups_status
+
+  ! ups_status="$(upsc "$1" ups.status 2>/dev/null)" ||
+    [[ "$ups_status" == *WAIT* ]] ||
+    [[ "$ups_status" != *OL* && "$ups_status" != *OB* ]]
+}
+
+wait_while 'Waiting for UPS to become ready' 100 0.1 \
+  ups_not_ready basement_ups@localhost
 
 sudo launchctl bootstrap system /Library/LaunchDaemons/local.nut-monitor.plist
