@@ -15,7 +15,8 @@ declare -A claude=(
     [settings]="settings.json"
     [instructions]="CLAUDE.md"
     [refresh-verb]="update"
-    [plugin-verb]="install"
+    [install-verb]="install"
+    [update-verb]="update"
 )
 
 # shellcheck disable=SC2034
@@ -25,7 +26,8 @@ declare -A codex=(
     [settings]=""
     [instructions]="AGENTS.md"
     [refresh-verb]="upgrade"
-    [plugin-verb]="add"
+    [install-verb]="add"
+    [update-verb]=""
 )
 
 # shellcheck disable=SC2034
@@ -35,7 +37,8 @@ declare -A copilot=(
     [settings]="settings.json"
     [instructions]="copilot-instructions.md"
     [refresh-verb]="update"
-    [plugin-verb]="install"
+    [install-verb]="install"
+    [update-verb]="update"
 )
 
 agents=(claude codex copilot)
@@ -82,10 +85,17 @@ configure_agent() {
     verb="${manifest[refresh-verb]}"
     "$agent" plugin marketplace "$verb"
 
-    verb="${manifest[plugin-verb]}"
+    verb="${manifest[install-verb]}"
     for plugin in "${plugins[@]}"; do
         "$agent" plugin "$verb" "$plugin"
     done
+
+    verb="${manifest[update-verb]}"
+    if [[ -n "$verb" ]]; then
+        for plugin in "${plugins[@]}"; do
+            "$agent" plugin "$verb" "$plugin"
+        done
+    fi
 }
 
 for agent in "${agents[@]}"; do
