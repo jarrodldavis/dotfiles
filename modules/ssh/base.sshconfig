@@ -1,2 +1,5 @@
 Include config.local.d/*
 Include config.d/*
+
+Match host *.local
+    ForwardAgent yes
