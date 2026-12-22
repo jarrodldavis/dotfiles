@@ -1,4 +1,3 @@
-tap "charmbracelet/tap", trusted: true
 # Protocol definitions and daemon for D-Bus at-spi
 brew "at-spi2-core"
 # Clone of cat(1) with syntax highlighting and Git integration

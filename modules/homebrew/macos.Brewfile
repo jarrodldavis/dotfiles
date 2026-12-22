@@ -1,4 +1,3 @@
-tap "charmbracelet/tap", trusted: true
 # Run your GitHub Actions locally
 brew "act"
 # Bourne-Again SHell, a UNIX command interpreter

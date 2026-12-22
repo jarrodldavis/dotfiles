@@ -1,5 +1,3 @@
-tap "charmbracelet/tap", trusted: true
-tap "ublue-os/tap", trusted: true
 # Clone of cat(1) with syntax highlighting and Git integration
 brew "bat"
 # Deduplicating archiver with compression and authenticated encryption
@@ -14,10 +12,10 @@ brew "git-delta"
 brew "inotify-tools"
 # Lightweight and flexible command-line JSON processor
 brew "jq"
-# A powerful terminal-based AI assistant for developers, providing intelligent coding assistance directly in your terminal.
-brew "charmbracelet/tap/crush", trusted: true
 # Static analysis and lint tool, for (ba)sh scripts
 brew "shellcheck"
+# A powerful terminal-based AI assistant for developers, providing intelligent coding assistance directly in your terminal.
+brew "charmbracelet/tap/crush", trusted: true
 # Command-line interface for 1Password
 cask "ublue-os/tap/1password-cli-linux", trusted: true
 # Password manager that keeps all passwords secure behind one password
