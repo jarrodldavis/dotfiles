@@ -3,9 +3,11 @@ log_substep 'Linking Dev Container agent state directories...'
 if [[ ! -d /vscode-state ]]; then
     log_warning 'VS Code state directory does not exist'
 else
-    for agent in claude codex; do
-        sudo mkdir -pv "/vscode-state/.$agent"
-        sudo chown -v "$(id -u):$(id -g)" "/vscode-state/.$agent"
-        ln -sfnTv "/vscode-state/.$agent" "$HOME/.$agent"
+    # shellcheck source=modules/agents/directories.bash
+    source "$module_dir/directories.bash"
+    for dir in "$CLAUDE_CONFIG_DIR" "$CODEX_HOME"; do
+        sudo mkdir -pv "/vscode-state/$dir"
+        sudo chown -v "$(id -u):$(id -g)" "/vscode-state/$dir"
+        ln -sfnTv "/vscode-state/$dir" "$HOME/$dir"
     done
 fi

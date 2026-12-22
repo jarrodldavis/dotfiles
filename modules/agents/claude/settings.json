@@ -4,24 +4,8 @@
     "CLAUDE_CODE_AUTO_MODE_SERVER": "0",
     "CLAUDE_CODE_PLUGIN_PREFER_HTTPS": "1"
   },
-  "enabledPlugins": {
-    "egm@egm": true,
-    "mattpocock-skills@mattpocock": true
-  },
-  "extraKnownMarketplaces": {
-    "egm": {
-      "source": {
-        "source": "github",
-        "repo": "google/elephant-goldfish-model"
-      }
-    },
-    "mattpocock": {
-      "source": {
-        "source": "github",
-        "repo": "mattpocock/skills"
-      }
-    }
-  },
+  "enabledPlugins": {},
+  "extraKnownMarketplaces": {},
   "sandbox": {
     "enabled": true
   },
