@@ -1,3 +1,4 @@
+tap "charmbracelet/tap", trusted: true
 # Protocol definitions and daemon for D-Bus at-spi
 brew "at-spi2-core"
 # Clone of cat(1) with syntax highlighting and Git integration
@@ -28,6 +29,8 @@ brew "libxdamage"
 brew "shellcheck"
 # Vi 'workalike' with many additional features
 brew "vim"
+# A powerful terminal-based AI assistant for developers, providing intelligent coding assistance directly in your terminal.
+brew "charmbracelet/tap/crush", trusted: true
 # Terminal-based AI coding assistant
 cask "claude-code"
 # OpenAI's coding agent that runs in your terminal

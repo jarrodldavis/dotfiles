@@ -11,3 +11,7 @@ symlink AGENTS.md "$CODEX_HOME/AGENTS.md"
 log_substep "Configuring Copilot..."
 symlink AGENTS.md "$COPILOT_HOME/copilot-instructions.md"
 symlink copilot/settings.json "$COPILOT_HOME/settings.json"
+
+log_substep "Configuring Crush..."
+symlink AGENTS.md "$CRUSH_GLOBAL_CONFIG/AGENTS.md"
+symlink crush/crushrc "$CRUSH_GLOBAL_CONFIG/.crushrc"

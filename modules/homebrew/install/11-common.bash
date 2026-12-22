@@ -7,10 +7,10 @@ if [[ -f ~/.Brewfile ]]; then
 
     if [[ -n "${DOTFILES_REINSTALL:-}" ]]; then
         log_substep "Reinstalling system dependencies from Homebrew Bundle..."
-        brew bundle install --global --verbose --force
+        brew_bundle_install --force
     else
         log_substep "Installing system dependencies from Homebrew Bundle..."
-        brew bundle install --global --verbose
+        brew_bundle_install
     fi
 else
     log_warning 'No Brewfile found, skipping Homebrew Bundle installation.'

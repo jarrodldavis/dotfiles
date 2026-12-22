@@ -36,6 +36,7 @@ log_substep 'Installing agent skills...'
 agents=(
     claude-code
     codex
+    crush
     github-copilot
 )
 

@@ -1,3 +1,4 @@
+tap "charmbracelet/tap", trusted: true
 # Run your GitHub Actions locally
 brew "act"
 # Bourne-Again SHell, a UNIX command interpreter
@@ -34,6 +35,8 @@ brew "nut", restart_service: :changed
 brew "shellcheck"
 # Command-line unarchiving tools supporting multiple formats
 brew "unar"
+# A powerful terminal-based AI assistant for developers, providing intelligent coding assistance directly in your terminal.
+brew "charmbracelet/tap/crush", trusted: true
 # Password manager that keeps all passwords secure behind one password
 cask "1password"
 # Command-line interface for 1Password

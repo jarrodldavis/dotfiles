@@ -22,6 +22,7 @@
         "*.timer": "properties",
         "*.users": "properties",
         "**/modules/vscode/*.json": "jsonc",
+        "crushrc": "shellscript",
         "gitignore": "ignore",
         "inputrc": "shellscript",
         "root-backup-paths": "properties",
