@@ -1,3 +1,5 @@
+bash "$module_dir/sync-gcc-shim.bash"
+
 if [[ -f ~/.Brewfile ]]; then
     if [[ -n "${DOTFILES_SKIP_MAS:-}" ]]; then
         log_substep "Collecting MAS apps to skip..."
@@ -7,10 +9,10 @@ if [[ -f ~/.Brewfile ]]; then
 
     if [[ -n "${DOTFILES_REINSTALL:-}" ]]; then
         log_substep "Reinstalling system dependencies from Homebrew Bundle..."
-        brew_bundle_install --force
+        brew bundle install --global --verbose --force
     else
         log_substep "Installing system dependencies from Homebrew Bundle..."
-        brew_bundle_install
+        brew bundle install --global --verbose
     fi
 else
     log_warning 'No Brewfile found, skipping Homebrew Bundle installation.'

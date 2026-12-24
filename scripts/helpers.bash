@@ -311,28 +311,3 @@ wait_while() {
 
     printf ' ✅\n'
 }
-
-brew_bundle_install() (
-    if ! command -v gcc clang >/dev/null; then
-        log_warning "Creating temporary GCC shim..."
-
-        local shim
-        shim="$(brew --prefix)/bin/gcc"
-
-        # Homebrew requires a compiler even for precompiled, unbottled formulae.
-        set -C
-        cat > "$shim" <<'EOF' || exit 1
-#!/bin/sh
-if [ "$1" = --version ]; then
-    echo 'gcc (Homebrew shim) 14.0.0'
-    exit 0
-fi
-echo "Unexpected gcc invocation: $*" >&2
-exit 1
-EOF
-        trap 'rm -f -- "$shim"' EXIT
-        chmod 700 "$shim"
-    fi
-
-    brew bundle install --global --verbose "$@"
-)
